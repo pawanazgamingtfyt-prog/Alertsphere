@@ -1,0 +1,196 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlertSphere – Alerts, Health, News, Cricket, All in One</title>
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:linear-gradient(135deg,#ff4e50,#f9d423,#1e3c72,#6a11cb);
+    color:white;
+    text-align:center;
+}
+header{
+    background:rgba(0,0,0,0.4);
+    padding:20px;
+}
+#clock{
+    font-size:28px;
+    font-weight:bold;
+    color:#ffd700;
+    margin-top:10px;
+}
+section{
+    padding:40px 20px;
+}
+button{
+    padding:10px 18px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    background:#ffd700;
+    font-weight:bold;
+    cursor:pointer;
+}
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+.card{
+    background:rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+.call-btn{
+    display:inline-block;
+    margin-top:8px;
+    padding:6px 12px;
+    background:#ffd700;
+    color:black;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+}
+</style>
+</head>
+<body><header>
+<h1 id="typing-header"></h1>
+<div id="clock"></div>
+</header><section id="emergency">
+<h2>🚨 Emergency Numbers</h2>
+<button onclick="playSound(); window.location.href='tel:112'">National Emergency: 112</button>
+<button onclick="playSound(); window.location.href='tel:100'">Police: 100</button>
+<button onclick="playSound(); window.location.href='tel:101'">Fire: 101</button>
+<button onclick="playSound(); window.location.href='tel:102'">Ambulance: 102 / 108</button>
+<button onclick="playSound(); window.location.href='tel:181'">Women Helpline: 181 / 1091</button>
+<button onclick="playSound(); window.location.href='tel:1098'">Child Helpline: 1098</button>
+<button onclick="playSound(); window.location.href='tel:1930'">Cyber Crime: 1930</button>
+<button onclick="playSound(); window.location.href='tel:1073'">Road/Traffic Help: 1073</button>
+<button onclick="playSound(); window.location.href='tel:01124363260'">Disaster Mgmt (NDRF): 011-24363260 / 1070</button>
+<button onclick="playSound(); window.location.href='tel:1092'">Earthquake/Flood Control: 1092 / 1078</button>
+<button onclick="playSound(); window.location.href='tel:1363'">Tourist Helpline: 1363</button>
+<button onclick="playSound(); window.location.href='tel:1906'">LPG Leak Helpline: 1906</button>
+<button onclick="playSound(); window.location.href='tel:1915'">National Consumer Helpline: 1915</button>
+<button onclick="playSound(); window.location.href='tel:104'">Medical Helpline: 104</button>
+<button onclick="playSound(); window.location.href='tel:1322'">Railway Accident/Security: 1322 / 139</button>
+<button onclick="playSound(); window.location.href='tel:1091'">Anti-Obscene Calls Cell: 1091</button>
+<button onclick="playSound(); window.location.href='tel:1075'">COVID-19 Helpline: 1075</button>
+<button onclick="playSound(); window.location.href='tel:1933'">Narcotics Control Bureau: 1933</button>
+<button onclick="playSound(); window.location.href='tel:1551'">Kisan Call Centre: 1551</button>
+<button onclick="playSound(); window.location.href='tel:1090'">Crime Stopper (AP): 1090</button>
+<button onclick="playSound(); window.location.href='tel:155333'">Electricity Complaint (AP): 155333</button>
+<button onclick="playSound(); window.location.href='tel:155313'">Water Supply (AP): 155313</button>
+</section><section id="health">
+<h2>🩺 Health</h2>
+<button onclick="playSound()">Medical Helpline: 104</button>
+</section><section id="exam">
+<h2>📚 Exam Dates</h2>
+<div class="container">
+<div class="card"><h3>SSC Board Exams</h3><p>March 2026</p></div>
+<div class="card"><h3>Intermediate Exams</h3><p>April 2026</p></div>
+</div>
+</section><section id="news">
+<h2>📰 News</h2>
+<div class="container">
+<div class="card"><h3>India Women T20I Series Win</h3><p>India women clinched the 3-match T20I series against Australia 2-1. Smriti Mandhana starred with a key fifty. 🇮🇳</p></div>
+<div class="card"><h3>Harmanpreet Kaur Milestone</h3><p>Indian captain Harmanpreet Kaur became the most-capped woman in international cricket history. 👏</p></div>
+<div class="card"><h3>Australia vs India Women ODI Build-Up</h3><p>Australia prepares for ODI series with India as Healy leads her home squad. 🏏</p></div>
+<div class="card"><h3>Aussie Test Return</h3><p>Australia to play Test in Cape Town later this year after Sandpapergate era. 🇿🇦</p></div>
+<div class="card"><h3>Hundred Cricket Inclusion Debate</h3><p>Discussion grows over participation of Pakistani players in The Hundred competition. 🏏</p></div>
+</div>
+</section><section id="cricket">
+<h2>🏏 Cricket Updates</h2>
+<div class="container">
+<div class="card">
+  <h3>India Women vs Australia Women - 21 Feb 2026</h3>
+  <p id="match1-short">India won by 17 runs in the deciding T20 match.</p>
+  <p id="match1-full" style="display:none;">India scored 176/6. Australia 159/9. Player of the Match: Smriti Mandhana 58*. Highlight: Brilliant bowling by Deepti Sharma in last 5 overs.</p>
+  <button onclick="toggleArticle('match1'); playSound()">Read More</button>
+</div>
+<div class="card">
+  <h3>England vs New Zealand - 21 Feb 2026</h3>
+  <p id="match2-short">New Zealand won by 30 runs in a thrilling T20 clash.</p>
+  <p id="match2-full" style="display:none;">New Zealand scored 210/5. England scored 180/7. Player of the Match: Sophie Devine 70*. Highlight: Tight death overs from Amelia Kerr.</p>
+  <button onclick="toggleArticle('match2'); playSound()">Read More</button>
+</div>
+</div>
+</section><section id="articles">
+<h2>📝 Articles & Updates</h2>
+<div class="container">
+<div class="card">
+  <h3>How to Act in a Fire Emergency</h3>
+  <p id="fire-short">Step-by-step safety procedures during a fire.</p>
+  <p id="fire-full" style="display:none;">1. Stay calm.<br>2. Alert everyone.<br>3. Use a fire extinguisher.<br>4. Call emergency services immediately.</p>
+  <button onclick="toggleArticle('fire'); playSound()">Read More</button>
+</div>
+<div class="card">
+  <h3>Stay Hydrated</h3>
+  <p id="hydration-short">Tips to keep your body healthy every day.</p>
+  <p id="hydration-full" style="display:none;">1. Drink 8 glasses of water daily.<br>2. Include fruits and vegetables.<br>3. Avoid excessive sugary drinks.</p>
+  <button onclick="toggleArticle('hydration'); playSound()">Read More</button>
+</div>
+<div class="card">
+  <h3>Cyclone Warning in Andhra Pradesh</h3>
+  <p id="cyclone-short">Government issues safety measures for citizens.</p>
+  <p id="cyclone-full" style="display:none;">1. Follow evacuation orders.<br>2. Keep emergency kit ready.<br>3. Stay indoors until authorities declare safe.</p>
+  <button onclick="toggleArticle('cyclone'); playSound()">Read More</button>
+</div>
+<div class="card">
+  <h3>SSC Exam Preparation Tips</h3>
+  <p id="ssc-short">How to stay focused and prepare effectively.</p>
+  <p id="ssc-full" style="display:none;">1. Make a study schedule.<br>2. Take regular breaks.<br>3. Practice previous question papers.</p>
+  <button onclick="toggleArticle('ssc'); playSound()">Read More</button>
+</div>
+<div class="card">
+  <h3>COVID-19 Safety Guidelines</h3>
+  <p id="covid-short">Protect yourself and your family during outbreaks.</p>
+  <p id="covid-full" style="display:none;">1. Wear masks in crowded areas.<br>2. Wash hands regularly.<br>3. Maintain social distancing.</p>
+  <button onclick="toggleArticle('covid'); playSound()">Read More</button>
+</div>
+</div>
+</section><footer style="padding:20px;background:rgba(0,0,0,0.4);">
+Designed & Developed by PawanazGamingTF 🚀
+</footer><script>
+// Typing animation for header
+const text="🌐 AlertSphere – Alerts, Health, News, Cricket, All in One";
+let index=0;
+function typeHeader(){
+  if(index<text.length){
+    document.getElementById('typing-header').innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeHeader,100);
+  }
+}
+typeHeader();
+
+// 12-hour clock
+function updateClock(){
+  const now=new Date();
+  let h=now.getHours(), m=now.getMinutes(), s=now.getSeconds();
+  let ampm=h>=12?'PM':'AM';
+  h=h%12||12;
+  m=m<10?'0'+m:m;
+  s=s<10?'0'+s:s;
+  document.getElementById('clock').innerHTML=h+':'+m+':'+s+' '+ampm;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// Button click sound
+function playSound(){
+  let audio=new Audio('https://www.soundjay.com/buttons/sounds/button-3.mp3');
+  audio.play();
+}
+
+// Toggle article content
+function toggleArticle(id){
+  let s=document.getElementById(id+'-short');
+  let f=document.getElementById(id+'-full');
+  if(f.style.display==='none'){f.style.display='block';s.style.display='none';}
+  else{f.style.display='none';s.style.display='block';}
+}
+</script></body>
+  </html>
