@@ -1,180 +1,170 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ef4444">
-<title>AlertX - Instant Danger Detection</title>
-
-<style>
-
+<title>AlertSphere – Alerts, Health, News, Cricket, All in One</title><style>
 body{
-font-family: Arial, sans-serif;
 margin:0;
-background:#0f172a;
+font-family:Segoe UI, sans-serif;
+background:linear-gradient(135deg,#ff4e50,#f9d423,#1e3c72,#6a11cb);
 color:white;
 text-align:center;
 }
 
 header{
-background:#ef4444;
+background:rgba(0,0,0,0.4);
 padding:20px;
-font-size:28px;
-font-weight:bold;
-box-shadow:0 4px 10px rgba(0,0,0,0.4);
 }
 
-.container{
-padding:20px;
-max-width:900px;
-margin:auto;
+#clock{
+font-size:28px;
+font-weight:bold;
+color:#ffd700;
+margin-top:10px;
 }
 
 section{
-margin:40px 0;
+padding:40px 20px;
 }
 
-h2{
-color:#facc15;
+button{
+padding:10px 18px;
+margin:10px;
+border:none;
+border-radius:8px;
+background:#ffd700;
+font-weight:bold;
+cursor:pointer;
 }
 
-.news-card{
-background:#1e293b;
-padding:15px;
-margin:12px 0;
-border-radius:10px;
-text-align:left;
-box-shadow:0 6px 15px rgba(0,0,0,0.4);
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
 }
 
-.news-card h3{
-margin-top:0;
+.card{
+background:rgba(255,255,255,0.15);
+padding:20px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
 }
 
-.news-card a{
-color:#38bdf8;
+.call-btn{
+display:inline-block;
+margin-top:8px;
+padding:6px 12px;
+background:#ffd700;
+color:black;
+border-radius:8px;
 text-decoration:none;
 font-weight:bold;
-}
-
-.news-card a:hover{
-text-decoration:underline;
-}
-
-footer{
-background:#020617;
-padding:25px;
-margin-top:40px;
-}
-
-.social{
-margin-top:15px;
 }
 
 .social a{
 display:inline-block;
 margin:10px;
-padding:10px 15px;
-background:#334155;
+padding:10px 18px;
+background:#ffd700;
+color:black;
 border-radius:8px;
-color:white;
 text-decoration:none;
 font-weight:bold;
-transition:0.3s;
+}
+</style></head><body><header>
+<h1 id="typing-header"></h1>
+<div id="clock"></div>
+</header><section id="emergency">
+<h2>🚨 Emergency Numbers</h2><button onclick="playSound(); window.location.href='tel:112'">National Emergency: 112</button>
+<button onclick="playSound(); window.location.href='tel:100'">Police: 100</button>
+<button onclick="playSound(); window.location.href='tel:101'">Fire: 101</button>
+<button onclick="playSound(); window.location.href='tel:102'">Ambulance: 102 / 108</button>
+<button onclick="playSound(); window.location.href='tel:181'">Women Helpline: 181 / 1091</button>
+<button onclick="playSound(); window.location.href='tel:1098'">Child Helpline: 1098</button>
+<button onclick="playSound(); window.location.href='tel:1930'">Cyber Crime: 1930</button>
+<button onclick="playSound(); window.location.href='tel:1073'">Road/Traffic Help: 1073</button>
+<button onclick="playSound(); window.location.href='tel:104'">Medical Helpline: 104</button>
+
+</section><section id="health">
+<h2>🩺 Health</h2>
+<button onclick="playSound()">Medical Helpline: 104</button>
+</section><section id="exam">
+<h2>📚 Exam Dates</h2><div class="container"><div class="card">
+<h3>SSC Board Exams</h3>
+<p>March 2026</p>
+</div><div class="card">
+<h3>Intermediate Exams</h3>
+<p>April 2026</p>
+</div></div>
+</section><section id="news"><h2>📰 Live News</h2><div class="container" id="newsContainer">Loading latest news...
+
+</div></section><section><h2>📱 Follow Me</h2><div class="social"><a href="https://youtube.com/@pawanazgamingtf" target="_blank">▶ YouTube</a>
+
+<a href="https://www.instagram.com/takimichiri" target="_blank">📸 Instagram</a>
+
+</div></section><footer style="padding:20px;background:rgba(0,0,0,0.4);">Designed & Developed by PawanazGamingTF 🚀
+
+</footer><script>
+
+const text="🌐 AlertSphere – Alerts, Health, News, Cricket, All in One";
+
+let index=0;
+
+function typeHeader(){
+if(index<text.length){
+document.getElementById('typing-header').innerHTML+=text.charAt(index);
+index++;
+setTimeout(typeHeader,100);
+}}
+typeHeader();
+
+function updateClock(){
+const now=new Date();
+let h=now.getHours(),m=now.getMinutes(),s=now.getSeconds();
+let ampm=h>=12?'PM':'AM';
+h=h%12||12;
+m=m<10?'0'+m:m;
+s=s<10?'0'+s:s;
+document.getElementById('clock').innerHTML=h+':'+m+':'+s+' '+ampm;
 }
 
-.social a:hover{
-background:#475569;
+setInterval(updateClock,1000);
+updateClock();
+
+function playSound(){
+let audio=new Audio('https://www.soundjay.com/buttons/sounds/button-3.mp3');
+audio.play();
 }
 
-.loading{
-opacity:0.7;
-font-size:14px;
-}
+fetch("https://api.rss2json.com/v1/api.json?rss_url=https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en")
 
-</style>
-</head>
+.then(res=>res.json())
 
-<body>
+.then(data=>{
 
-<header>
-🚨 AlertX
-</header>
+const container=document.getElementById("newsContainer");
 
-<div class="container">
+container.innerHTML="";
 
-<section>
-<h2>About AlertX</h2>
-<p>
-AlertX is a safety-focused app designed to help people detect danger
-and stay aware of their surroundings. It provides emergency access,
-alerts and live updates to keep users informed.
-</p>
-</section>
+data.items.slice(0,5).forEach(article=>{
 
-<section id="news">
-<h2>📰 Live News</h2>
+container.innerHTML+=`
 
-<div id="newsContainer" class="loading">
-Loading latest news...
-</div>
+<div class="card">
 
-</section>
-
-</div>
-
-<footer>
-
-<h3>Connect With Me</h3>
-
-<div class="social">
-
-<a href="https://youtube.com/@pawanazgamingtf" target="_blank">
-📺 YouTube
-</a>
-
-<a href="https://instagram.com/takimichiri" target="_blank">
-📸 Instagram
-</a>
-
-</div>
-
-<p>© 2026 AlertX App</p>
-
-</footer>
-
-<script>
-
-const newsContainer = document.getElementById("newsContainer");
-
-fetch("https://api.spaceflightnewsapi.net/v3/articles?_limit=5")
-.then(res => res.json())
-.then(data => {
-
-newsContainer.innerHTML = "";
-
-data.forEach(article => {
-
-newsContainer.innerHTML += `
-<div class="news-card">
 <h3>${article.title}</h3>
-<p>${article.summary.substring(0,120)}...</p>
-<a href="${article.url}" target="_blank">Read More</a>
+
+<p>${article.pubDate}</p>
+
+<a class="call-btn" href="${article.link}" target="_blank">Read More</a>
+
 </div>
+
 `;
 
 });
 
-})
-.catch(error => {
-
-newsContainer.innerHTML = "⚠️ Unable to load news right now.";
-
-console.error(error);
-
 });
 
-</script>
-
-</body>
+</script></body>
 </html>
