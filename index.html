@@ -1,3 +1,4 @@
+
 <!DOCTYPE html><html>
 <head>
 <meta charset="UTF-8">
@@ -74,21 +75,40 @@ font-weight:bold;
 </style></head><body><header>
 <h1 id="typing-header"></h1>
 <div id="clock"></div>
-</header><section id="emergency">
-<h2>🚨 Emergency Numbers</h2><button onclick="playSound(); window.location.href='tel:112'">National Emergency: 112</button>
-<button onclick="playSound(); window.location.href='tel:100'">Police: 100</button>
-<button onclick="playSound(); window.location.href='tel:101'">Fire: 101</button>
-<button onclick="playSound(); window.location.href='tel:102'">Ambulance: 102 / 108</button>
-<button onclick="playSound(); window.location.href='tel:181'">Women Helpline: 181 / 1091</button>
-<button onclick="playSound(); window.location.href='tel:1098'">Child Helpline: 1098</button>
-<button onclick="playSound(); window.location.href='tel:1930'">Cyber Crime: 1930</button>
-<button onclick="playSound(); window.location.href='tel:1073'">Road/Traffic Help: 1073</button>
-<button onclick="playSound(); window.location.href='tel:104'">Medical Helpline: 104</button>
+</header>
 
-</section><section id="health">
+<section id="emergency">
+<h2>🚨 Emergency Numbers</h2>
+<button onclick="callNumber('112')">National Emergency: 112</button>
+<button onclick="callNumber('100')">Police: 100</button>
+<button onclick="callNumber('101')">Fire: 101</button>
+<button onclick="callNumber('102')">Ambulance: 102 / 108</button>
+<button onclick="callNumber('181')">Women Helpline: 181 / 1091</button>
+<button onclick="callNumber('1098')">Child Helpline: 1098</button>
+<button onclick="callNumber('1930')">Cyber Crime: 1930</button>
+<button onclick="callNumber('1073')">Road/Traffic Help: 1073</button>
+<button onclick="callNumber('104')">Medical Helpline: 104</button>
+<button onclick="callNumber('01124363260')">Disaster Mgmt (NDRF): 011-24363260 / 1070</button>
+<button onclick="callNumber('1092')">Earthquake/Flood Control: 1092 / 1078</button>
+<button onclick="callNumber('1363')">Tourist Helpline: 1363</button>
+<button onclick="callNumber('1906')">LPG Leak Helpline: 1906</button>
+<button onclick="callNumber('1915')">National Consumer Helpline: 1915</button>
+<button onclick="callNumber('1322')">Railway Accident/Security: 1322 / 139</button>
+<button onclick="callNumber('1091')">Anti-Obscene Calls Cell: 1091</button>
+<button onclick="callNumber('1075')">COVID-19 Helpline: 1075</button>
+<button onclick="callNumber('1933')">Narcotics Control Bureau: 1933</button>
+<button onclick="callNumber('1551')">Kisan Call Centre: 1551</button>
+<button onclick="callNumber('1090')">Crime Stopper (AP): 1090</button>
+<button onclick="callNumber('155333')">Electricity Complaint (AP): 155333</button>
+<button onclick="callNumber('155313')">Water Supply (AP): 155313</button>
+</section>
+
+<section id="health">
 <h2>🩺 Health</h2>
 <button onclick="playSound()">Medical Helpline: 104</button>
-</section><section id="exam">
+</section>
+
+<section id="exam">
 <h2>📚 Exam Dates</h2><div class="container"><div class="card">
 <h3>SSC Board Exams</h3>
 <p>March 2026</p>
@@ -96,20 +116,22 @@ font-weight:bold;
 <h3>Intermediate Exams</h3>
 <p>April 2026</p>
 </div></div>
-</section><section id="news"><h2>📰 Live News</h2><div class="container" id="newsContainer">Loading latest news...
+</section>
 
-</div></section><section><h2>📱 Follow Me</h2><div class="social"><a href="https://youtube.com/@pawanazgamingtf" target="_blank">▶ YouTube</a>
+<section id="news"><h2>📰 Live News</h2><div class="container" id="newsContainer">Loading latest news...
+</div></section>
 
+<section><h2>📱 Follow Me</h2><div class="social">
+<a href="https://youtube.com/@pawanazgamingtf" target="_blank">▶ YouTube</a>
 <a href="https://www.instagram.com/takimichiri" target="_blank">📸 Instagram</a>
+</div></section>
 
-</div></section><footer style="padding:20px;background:rgba(0,0,0,0.4);">Designed & Developed by PawanazGamingTF 🚀
+<footer style="padding:20px;background:rgba(0,0,0,0.4);">Designed & Developed by PawanazGamingTF 🚀
+</footer>
 
-</footer><script>
-
+<script>
 const text="🌐 AlertSphere – Alerts, Health, News, Cricket, All in One";
-
 let index=0;
-
 function typeHeader(){
 if(index<text.length){
 document.getElementById('typing-header').innerHTML+=text.charAt(index);
@@ -127,44 +149,95 @@ m=m<10?'0'+m:m;
 s=s<10?'0'+s:s;
 document.getElementById('clock').innerHTML=h+':'+m+':'+s+' '+ampm;
 }
-
 setInterval(updateClock,1000);
 updateClock();
 
 function playSound(){
-let audio=new Audio('https://www.soundjay.com/buttons/sounds/button-3.mp3');
-audio.play();
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+    oscillator.connect(gainNode);
+    gainNode.connect(ctx.destination);
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(880, ctx.currentTime);
+    gainNode.gain.setValueAtTime(0.3, ctx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    oscillator.start(ctx.currentTime);
+    oscillator.stop(ctx.currentTime + 0.3);
+  } catch(e){}
 }
 
-fetch("https://api.rss2json.com/v1/api.json?rss_url=https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en")
+function callNumber(num){
+  playSound();
+  setTimeout(()=>{ window.location.href='tel:'+num; }, 150);
+}
 
-.then(res=>res.json())
+function loadNews() {
+  const container = document.getElementById("newsContainer");
+  container.innerHTML = "<p>⏳ Loading news...</p>";
 
-.then(data=>{
+  // corsproxy.io is highly reliable and free
+  const rssUrl = "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms";
+  const proxy = "https://corsproxy.io/?" + encodeURIComponent(rssUrl);
 
-const container=document.getElementById("newsContainer");
-
-container.innerHTML="";
-
-data.items.slice(0,5).forEach(article=>{
-
-container.innerHTML+=`
-
-<div class="card">
-
-<h3>${article.title}</h3>
-
-<p>${article.pubDate}</p>
-
-<a class="call-btn" href="${article.link}" target="_blank">Read More</a>
-
-</div>
-
-`;
-
-});
-
-});
-
+  fetch(proxy)
+    .then(res => res.text())
+    .then(str => {
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(str, "text/xml");
+      const items = xml.querySelectorAll("item");
+      if (items.length === 0) throw new Error("No items");
+      container.innerHTML = "";
+      Array.from(items).slice(0, 6).forEach(item => {
+        const title = item.querySelector("title")?.textContent || "No title";
+        const link = item.querySelector("link")?.textContent || "#";
+        const pubDate = item.querySelector("pubDate")?.textContent || "";
+        const date = pubDate ? new Date(pubDate).toLocaleString("en-IN") : "";
+        container.innerHTML += `
+          <div class="card">
+            <h3>${title}</h3>
+            <p>📅 ${date}</p>
+            <a class="call-btn" href="${link}" target="_blank">Read More</a>
+          </div>`;
+      });
+    })
+    .catch(() => {
+      // fallback: try NDTV via different proxy
+      fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent("https://feeds.feedburner.com/ndtvnews-top-stories"))
+        .then(res => res.text())
+        .then(str => {
+          const parser = new DOMParser();
+          const xml = parser.parseFromString(str, "text/xml");
+          const items = xml.querySelectorAll("item");
+          if (items.length === 0) throw new Error("No items");
+          container.innerHTML = "";
+          Array.from(items).slice(0, 6).forEach(item => {
+            const title = item.querySelector("title")?.textContent || "No title";
+            const link = item.querySelector("link")?.textContent || "#";
+            const pubDate = item.querySelector("pubDate")?.textContent || "";
+            const date = pubDate ? new Date(pubDate).toLocaleString("en-IN") : "";
+            container.innerHTML += `
+              <div class="card">
+                <h3>${title}</h3>
+                <p>📅 ${date}</p>
+                <a class="call-btn" href="${link}" target="_blank">Read More</a>
+              </div>`;
+          });
+        })
+        .catch(() => {
+          container.innerHTML = `
+            <div class="card">
+              <h3>📰 Read News Directly</h3>
+              <p>Tap below to open latest news:</p>
+              <a class="call-btn" href="https://timesofindia.indiatimes.com" target="_blank">Times of India</a>
+              <a class="call-btn" href="https://ndtv.com" target="_blank">NDTV</a>
+              <a class="call-btn" href="https://thehindu.com" target="_blank">The Hindu</a>
+            </div>`;
+        });
+    });
+}
+loadNews();
+setInterval(loadNews, 5 * 60 * 1000); // refresh every 7 minutes
 </script></body>
 </html>
